@@ -21,7 +21,8 @@ const app = express();
 // CORS Configuration
 const corsOptions = {
   origin: [
-    'https://productivity-manager-giwscjdwp-reena-coderrrs-projects.vercel.app',
+    'https://productivity-manager-gztbee2wv-reena-coderrrs-projects.vercel.app', // Current Vercel URL
+    'https://productivity-manager-giwscjdwp-reena-coderrrs-projects.vercel.app', // Previous URL
     'https://productivity-manager-jade.vercel.app', // Backup URL
     'http://localhost:5173', // For local development
     'http://localhost:3000', // Alternative local port
@@ -50,11 +51,31 @@ app.use(express.urlencoded({ extended: true }));
 app.options('*', cors(corsOptions));
 
 // Routes
+// Root endpoints
 app.get('/', (req, res) => {
   res.json({ 
     message: 'Peak Mind Canvas API',
     version: '1.0.0',
     status: 'running',
+    cors: {
+      allowedOrigins: corsOptions.origin,
+      credentials: corsOptions.credentials
+    }
+  });
+});
+
+// API root endpoint
+app.get('/api', (req, res) => {
+  res.json({ 
+    message: 'Peak Mind Canvas API',
+    version: '1.0.0',
+    status: 'running',
+    endpoints: {
+      auth: '/api/auth',
+      tasks: '/api/tasks',
+      expenses: '/api/expenses',
+      admin: '/api/admin'
+    },
     cors: {
       allowedOrigins: corsOptions.origin,
       credentials: corsOptions.credentials
