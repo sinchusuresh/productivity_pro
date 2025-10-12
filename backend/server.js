@@ -18,14 +18,47 @@ connectDB();
 
 const app = express();
 
+// CORS Configuration
+const corsOptions = {
+  origin: [
+    'https://productivity-manager-jade.vercel.app',
+    'http://localhost:5173', // For local development
+    'http://localhost:3000', // Alternative local port
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+  allowedHeaders: [
+    'Origin',
+    'X-Requested-With',
+    'Content-Type',
+    'Accept',
+    'Authorization',
+    'Cache-Control',
+    'Pragma'
+  ],
+  exposedHeaders: ['Authorization'],
+  optionsSuccessStatus: 200 // For legacy browser support
+};
+
 // Middleware
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Handle preflight requests
+app.options('*', cors(corsOptions));
+
 // Routes
 app.get('/', (req, res) => {
-  res.json({ message: 'Peak Mind Canvas API' });
+  res.json({ 
+    message: 'Peak Mind Canvas API',
+    version: '1.0.0',
+    status: 'running',
+    cors: {
+      allowedOrigins: corsOptions.origin,
+      credentials: corsOptions.credentials
+    }
+  });
 });
 
 app.use('/api/auth', authRoutes);
