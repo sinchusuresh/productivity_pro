@@ -20,14 +20,54 @@ const app = express();
 
 // CORS Configuration
 const corsOptions = {
-  origin: [
-    'https://productivity-manager-gztbee2wv-reena-coderrrs-projects.vercel.app', // Current Vercel URL
-    'https://productivity-manager-giwscjdwp-reena-coderrrs-projects.vercel.app', // Previous URL
-    'https://productivity-manager-jade.vercel.app', // Backup URL
-    'http://localhost:5173', // For local development
-    'http://localhost:3000', // Alternative local port
-    'http://localhost:8081', // Your current frontend port
-  ],
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    const allowedOrigins = [
+      // Vercel deployments
+      /^https:\/\/.*\.vercel\.app$/,
+      /^https:\/\/.*-sinchusuresh\.vercel\.app$/,
+      /^https:\/\/productivity.*\.vercel\.app$/,
+      
+      // Specific URLs
+      'https://productivity-manager-gztbee2wv-reena-coderrrs-projects.vercel.app',
+      'https://productivity-manager-giwscjdwp-reena-coderrrs-projects.vercel.app',
+      'https://productivity-manager-jade.vercel.app',
+      'https://productivity-lake.vercel.app',
+      'https://productivity-pro.vercel.app',
+      'https://sinchusuresh.github.io',
+      
+      // Local development
+      'http://localhost:5173',
+      'http://localhost:3000',
+      'http://localhost:8081',
+      'http://localhost:8080',
+      'http://localhost:4173', // Vite preview
+    ];
+    
+    // In development, allow all origins
+    if (process.env.NODE_ENV === 'development') {
+      return callback(null, true);
+    }
+    
+    // Check if origin matches any allowed pattern
+    const isAllowed = allowedOrigins.some(allowedOrigin => {
+      if (typeof allowedOrigin === 'string') {
+        return allowedOrigin === origin;
+      } else if (allowedOrigin instanceof RegExp) {
+        return allowedOrigin.test(origin);
+      }
+      return false;
+    });
+    
+    if (isAllowed) {
+      callback(null, true);
+    } else {
+      console.log('CORS blocked origin:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
   allowedHeaders: [
