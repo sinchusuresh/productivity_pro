@@ -24,50 +24,22 @@ const corsOptions = {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
     
-    const allowedOrigins = [
-      // Vercel deployments - comprehensive patterns
-      /^https:\/\/.*\.vercel\.app$/,
-      /^https:\/\/.*-sinchusuresh.*\.vercel\.app$/,
-      /^https:\/\/.*-sinchusureshs-projects\.vercel\.app$/,
-      /^https:\/\/productivity.*\.vercel\.app$/,
-      /^https:\/\/.*-projects\.vercel\.app$/,
-      
-      // Specific URLs
-      'https://productivity-manager-gztbee2wv-reena-coderrrs-projects.vercel.app',
-      'https://productivity-manager-giwscjdwp-reena-coderrrs-projects.vercel.app',
-      'https://productivity-manager-jade.vercel.app',
-      'https://productivity-lake.vercel.app',
-      'https://productivity-pro.vercel.app',
-      'https://productivity-mfcythqtn-sinchusureshs-projects.vercel.app', // Current deployment
-      'https://sinchusuresh.github.io',
-      
-      // Local development
-      'http://localhost:5173',
-      'http://localhost:3000',
-      'http://localhost:8081',
-      'http://localhost:8080',
-      'http://localhost:4173', // Vite preview
-    ];
-    
-    // In development, allow all origins
-    if (process.env.NODE_ENV === 'development') {
-      return callback(null, true);
-    }
-    
     // Log the origin for debugging
     console.log('CORS check for origin:', origin);
     
+    // TEMPORARY: Allow all Vercel deployments and common frontend URLs
+    const allowedPatterns = [
+      /^https:\/\/.*\.vercel\.app$/,  // All Vercel deployments
+      /^https:\/\/.*\.netlify\.app$/, // All Netlify deployments
+      /^https:\/\/.*\.github\.io$/,   // GitHub Pages
+      /^http:\/\/localhost:\d+$/,     // All localhost ports
+    ];
+    
     // Check if origin matches any allowed pattern
-    const isAllowed = allowedOrigins.some(allowedOrigin => {
-      if (typeof allowedOrigin === 'string') {
-        return allowedOrigin === origin;
-      } else if (allowedOrigin instanceof RegExp) {
-        return allowedOrigin.test(origin);
-      }
-      return false;
-    });
+    const isAllowed = allowedPatterns.some(pattern => pattern.test(origin));
     
     if (isAllowed) {
+      console.log('CORS allowed origin:', origin);
       callback(null, true);
     } else {
       console.log('CORS blocked origin:', origin);
@@ -93,6 +65,27 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Additional CORS headers as backup
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  console.log('Request origin:', origin);
+  
+  // Allow all Vercel deployments
+  if (origin && (origin.includes('.vercel.app') || origin.includes('localhost'))) {
+    res.header('Access-Control-Allow-Origin', origin);
+    res.header('Access-Control-Allow-Credentials', 'true');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, Cache-Control, Pragma');
+    res.header('Access-Control-Expose-Headers', 'Authorization');
+  }
+  
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(200);
+  } else {
+    next();
+  }
+});
 
 // Handle preflight requests
 app.options('*', cors(corsOptions));
