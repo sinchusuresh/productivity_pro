@@ -21,7 +21,8 @@ const app = express();
 // CORS Configuration
 const corsOptions = {
   origin: [
-    'https://productivity-manager-jade.vercel.app',
+    'https://productivity-manager-giwscjdwp-reena-coderrrs-projects.vercel.app',
+    'https://productivity-manager-jade.vercel.app', // Backup URL
     'http://localhost:5173', // For local development
     'http://localhost:3000', // Alternative local port
   ],
