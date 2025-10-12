@@ -72,9 +72,20 @@ app.get('/', (req, res) => {
     message: 'Peak Mind Canvas API',
     version: '1.0.0',
     status: 'running',
-    cors: {
-      allowedOrigins: corsOptions.origin,
-      credentials: corsOptions.credentials
+    cors: 'ALLOWED FOR ALL ORIGINS'
+  });
+});
+
+// CORS TEST ENDPOINT
+app.get('/cors-test', (req, res) => {
+  res.json({
+    message: 'CORS Test - This should work!',
+    timestamp: new Date().toISOString(),
+    origin: req.headers.origin,
+    corsHeaders: {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
+      'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept, Authorization'
     }
   });
 });
