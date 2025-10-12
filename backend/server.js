@@ -18,34 +18,9 @@ connectDB();
 
 const app = express();
 
-// CORS Configuration
+// CORS Configuration - EMERGENCY FIX: Allow ALL origins
 const corsOptions = {
-  origin: function (origin, callback) {
-    // Allow requests with no origin (like mobile apps or curl requests)
-    if (!origin) return callback(null, true);
-    
-    // Log the origin for debugging
-    console.log('CORS check for origin:', origin);
-    
-    // TEMPORARY: Allow all Vercel deployments and common frontend URLs
-    const allowedPatterns = [
-      /^https:\/\/.*\.vercel\.app$/,  // All Vercel deployments
-      /^https:\/\/.*\.netlify\.app$/, // All Netlify deployments
-      /^https:\/\/.*\.github\.io$/,   // GitHub Pages
-      /^http:\/\/localhost:\d+$/,     // All localhost ports
-    ];
-    
-    // Check if origin matches any allowed pattern
-    const isAllowed = allowedPatterns.some(pattern => pattern.test(origin));
-    
-    if (isAllowed) {
-      console.log('CORS allowed origin:', origin);
-      callback(null, true);
-    } else {
-      console.log('CORS blocked origin:', origin);
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: true, // Allow ALL origins temporarily
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
   allowedHeaders: [
@@ -66,19 +41,17 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Additional CORS headers as backup
+// EMERGENCY CORS backup - Allow ALL origins
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   console.log('Request origin:', origin);
   
-  // Allow all Vercel deployments
-  if (origin && (origin.includes('.vercel.app') || origin.includes('localhost'))) {
-    res.header('Access-Control-Allow-Origin', origin);
-    res.header('Access-Control-Allow-Credentials', 'true');
-    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
-    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, Cache-Control, Pragma');
-    res.header('Access-Control-Expose-Headers', 'Authorization');
-  }
+  // Allow ALL origins
+  res.header('Access-Control-Allow-Origin', origin || '*');
+  res.header('Access-Control-Allow-Credentials', 'true');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, Cache-Control, Pragma');
+  res.header('Access-Control-Expose-Headers', 'Authorization');
   
   if (req.method === 'OPTIONS') {
     res.sendStatus(200);
