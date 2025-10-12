@@ -15,6 +15,8 @@ import AddExpense from "./pages/AddExpense";
 import Tasks from "./pages/Tasks";
 import AddTask from "./pages/AddTask";
 import Admin from "./pages/Admin";
+import ViewExpense from "./pages/ViewExpense";
+import ViewTask from "./pages/ViewTask";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +64,14 @@ const App = () => (
               }
             />
             <Route
+              path="/expenses/:id/view"
+              element={
+                <ProtectedRoute>
+                  <ViewExpense />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/tasks"
               element={
                 <ProtectedRoute>
@@ -82,6 +92,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AddTask />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tasks/:id/view"
+              element={
+                <ProtectedRoute>
+                  <ViewTask />
                 </ProtectedRoute>
               }
             />

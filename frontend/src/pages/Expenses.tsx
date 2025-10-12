@@ -8,7 +8,8 @@ import {
   Plus, 
   Search,
   Edit,
-  Trash2
+  Trash2,
+  Eye
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -237,6 +238,15 @@ export default function Expenses() {
 
                   {/* Action Buttons */}
                   <div className="flex gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1 gap-2"
+                      onClick={() => navigate(`/expenses/${expense._id}/view`)}
+                    >
+                      <Eye className="h-4 w-4" />
+                      View
+                    </Button>
                     <Button 
                       variant="outline" 
                       size="sm" 

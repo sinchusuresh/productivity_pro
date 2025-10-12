@@ -26,6 +26,7 @@ const corsOptions = {
     'https://productivity-manager-jade.vercel.app', // Backup URL
     'http://localhost:5173', // For local development
     'http://localhost:3000', // Alternative local port
+    'http://localhost:8081', // Your current frontend port
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],

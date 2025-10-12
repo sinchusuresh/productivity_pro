@@ -10,7 +10,8 @@ import {
   Calendar,
   Edit,
   Trash2,
-  Flag
+  Flag,
+  Eye
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -244,6 +245,15 @@ export default function Tasks() {
                       variant="outline" 
                       size="sm" 
                       className="flex-1 gap-2"
+                      onClick={() => navigate(`/tasks/${task._id}/view`)}
+                    >
+                      <Eye className="h-4 w-4" />
+                      View
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1 gap-2"
                       onClick={() => navigate(`/tasks/${task._id}`)}
                     >
                       <Edit className="h-4 w-4" />
@@ -251,7 +261,8 @@ export default function Tasks() {
                     </Button>
                     <Button 
                       variant="ghost" 
-                      size="sm"
+                      size="sm" 
+                      className="px-3"
                       onClick={() => setDeleteTaskId(task._id)}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
