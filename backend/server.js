@@ -25,10 +25,12 @@ const corsOptions = {
     if (!origin) return callback(null, true);
     
     const allowedOrigins = [
-      // Vercel deployments
+      // Vercel deployments - comprehensive patterns
       /^https:\/\/.*\.vercel\.app$/,
-      /^https:\/\/.*-sinchusuresh\.vercel\.app$/,
+      /^https:\/\/.*-sinchusuresh.*\.vercel\.app$/,
+      /^https:\/\/.*-sinchusureshs-projects\.vercel\.app$/,
       /^https:\/\/productivity.*\.vercel\.app$/,
+      /^https:\/\/.*-projects\.vercel\.app$/,
       
       // Specific URLs
       'https://productivity-manager-gztbee2wv-reena-coderrrs-projects.vercel.app',
@@ -36,6 +38,7 @@ const corsOptions = {
       'https://productivity-manager-jade.vercel.app',
       'https://productivity-lake.vercel.app',
       'https://productivity-pro.vercel.app',
+      'https://productivity-mfcythqtn-sinchusureshs-projects.vercel.app', // Current deployment
       'https://sinchusuresh.github.io',
       
       // Local development
@@ -50,6 +53,9 @@ const corsOptions = {
     if (process.env.NODE_ENV === 'development') {
       return callback(null, true);
     }
+    
+    // Log the origin for debugging
+    console.log('CORS check for origin:', origin);
     
     // Check if origin matches any allowed pattern
     const isAllowed = allowedOrigins.some(allowedOrigin => {
