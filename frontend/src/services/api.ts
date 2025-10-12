@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 // Use environment variable for API URL, fallback to localhost for development
-const API_URL = import.meta.env.VITE_BACKEND_URL ? `${import.meta.env.VITE_BACKEND_URL}/api` : 'http://localhost:5000/api';
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+// Remove trailing slash and add /api
+const API_URL = BASE_URL.replace(/\/$/, '') + '/api';
 
 console.log('🔗 API URL:', API_URL); // For debugging
 

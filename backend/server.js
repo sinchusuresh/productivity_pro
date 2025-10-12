@@ -72,7 +72,8 @@ app.get('/', (req, res) => {
     message: 'Peak Mind Canvas API',
     version: '1.0.0',
     status: 'running',
-    cors: 'ALLOWED FOR ALL ORIGINS'
+    cors: 'ALLOWED FOR ALL ORIGINS',
+    deployed: new Date().toISOString()
   });
 });
 
